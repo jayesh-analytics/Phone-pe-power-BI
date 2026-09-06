@@ -121,4 +121,4 @@ Power BI Desktop , Model: Star Schema & DAX Measures
 
 ## Author
 **Jayesh** – Data Analyst
-[LinkedIn](https://www.linkedin.com/in/jayesh-s-5566b9220/) · [Portfolio](https://jayesh-analytics.github.io/)
+[LinkedIn](https://www.linkedin.com/in/jayesh-suthar-dev/) · [Portfolio](https://jayesh-analytics.github.io/)
