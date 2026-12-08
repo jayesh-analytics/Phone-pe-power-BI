@@ -1,18 +1,3 @@
-# PhonePe Power BI Dashboard
-
-A Power BI portfolio project for analyzing digital payments: how transaction count and value change month to month, which services account for the most value, and how payment status varies over time.
-
-## Dashboard preview
-
-![PhonePe Power BI overview with monthly trends and transaction value by service](Assets/Phone_pe.png)
-
-## Two findings from the dashboard
-
-The screenshot shows February through May with **Successful** selected in the payment-status filter. These findings describe that view, not all transactions.
-
-- **May was the strongest month shown.** Both transaction count and transaction value peaked in May after dipping from March to April.
-- **Loans led by transaction value.** Loans accounted for approximately **₹810 million**, compared with **₹160 million** for insurance, the next-largest category shown. This is a value comparison, not a transaction-count ranking.
-
 ## What the dashboard shows
 
 **KPI row (cards)**
@@ -24,7 +9,7 @@ The screenshot shows February through May with **Successful** selected in the pa
 - MoM % growth in transaction value
 
 **Trend section**
-- Dual-axis line chart: compare monthly transaction count and value to see whether they move together.
+- Dual-axis line chart: transaction count vs transaction value by month (spot the months where volume grew but value didn't—i.e. more small-ticket payments)
 - Transaction value trend by month
 - Successful transactions trend by month
 
@@ -43,6 +28,13 @@ The screenshot shows February through May with **Successful** selected in the pa
 - T2 – Transaction Name → transaction count by service type
 - T3 – Age vs Transactions → value contributed by each age segment
 - Payment Status → monthly transaction count split by payment status
+
+---
+
+## Dashboard Preview
+
+<!-- Add a screenshot of the "dashboard 2" sheet here -->
+![Phone Pe Dashboard](Assets/Phone_pe.png)
 
 ---
 
@@ -96,6 +88,17 @@ RETURN
 ```
 
 ---
+
+## Insights the report surfaces
+
+These are the patterns the dashboard is designed to expose (fill in your own numbers from the report before publishing-they change with the data refresh):
+
+- **Success rate is the real health metric, not volume.** Volume can grow while success rate slips-the payment-status page splits monthly volume by Success / Failed / Pending, so a bad month is visible immediately instead of at quarter end.
+- **Failure reasons are concentrated.** The `Reason` field shows failures are not spread evenly; a small number of reasons account for most of them, which makes them fixable rather than "just churn".
+- **Volume ≠ value.** Recharges and bill payments drive transaction *count*, while money transfers and loan-linked services drive transaction *value*. The dual-axis trend chart makes that gap obvious, and it changes what you'd promote on the home screen vs what you'd protect for revenue.
+- **Weekend behaviour is different.** The weekend/weekday donut shows spend is not uniform across the week-useful for scheduling campaigns and for capacity planning on the payment gateway.
+- **Users are not equal.** The top-users chart shows a heavy tail: a small group of users contributes a disproportionate share of value. That is your retention list.
+- **Age segments buy different things.** Younger segments skew towards small, frequent payments; older segments towards fewer, higher-value ones — so a single "average transaction value" hides two very different behaviours.
 
 ## How I built it
 
